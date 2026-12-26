@@ -8,5 +8,6 @@ Menyusun seluruh kemungkinan urutan pengiriman dari sejumlah kecil titik tujuan 
 - Ghulam Rasyiq Badra Ali     (103012530031)
 - Nala Royyan Adi Sulistyo                 (103012500402)
 
-
+### Dataset
+Amazon Delivery Dataset (Kaggle)](https://kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset
 
