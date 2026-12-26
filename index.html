@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rute Pengiriman Terpendek: Iteratif vs Rekursif</title>
+<meta name="claude:search" content="Aplikasi web untuk tugas Analisis Kompleksitas Algoritma. Mencari rute pengiriman terpendek dengan brute force semua permutasi 4 sampai 10 titik memakai algoritma iteratif (Heap) dan rekursif (swap), lalu membandingkan running time dalam tabel dan grafik. Bisa memuat Amazon Delivery Dataset CSV. Mirip traveling salesman problem benchmark.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Rute pengiriman terpendek dengan brute force</h1>
+<p class="sub">Mencoba semua urutan kunjungan dari depot ke 4–10 titik tujuan, lalu kembali ke depot. Bandingkan waktu eksekusi algoritma iteratif (Heap) dan rekursif (swap backtracking).</p>
+
+<section class="panel">
+<div class="row">
+<label>Dataset (Amazon Delivery CSV)<input type="file" id="csv" accept=".csv"></label>
+<button class="alt" id="shuffle">Acak titik</button>
+</div>
+<div id="status">Belum ada CSV, memakai 12 titik contoh sintetis di sekitar Bengaluru. Unggah <code>amazon_delivery.csv</code> untuk memakai data asli.</div>
+</section>
+
+<section class="panel">
+<div class="row">
+<label>Algoritma
+<select id="algo"><option value="both">Keduanya</option><option value="it">Iteratif</option><option value="rc">Rekursif</option></select></label>
+<label>Ukuran input maks (n titik)<input type="number" id="n" min="4" max="10" value="8"></label>
+<label>Mode
+<select id="mode"><option value="range">Benchmark n = 4 sampai maks</option><option value="single">Hanya n = maks</option></select></label>
+<button id="run">Jalankan</button>
+</div>
+<p class="note">n = 10 berarti 3.628.800 permutasi dan bisa makan beberapa detik di HP. Titik dipakai berurutan dari kumpulan yang sama, jadi hasil antar n konsisten.</p>
+</section>
+
+<section class="panel">
+<div class="tw"><table id="tbl"><thead><tr><th>n</th><th>Permutasi (n!)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th><th>Jarak iteratif (km)</th><th>Jarak rekursif (km)</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="best"></p>
+</section>
+
+<section class="panel">
+<div class="row" style="justify-content:space-between"><div class="legend"><span><i style="background:var(--it)"></i>Iteratif</span><span><i style="background:var(--rc)"></i>Rekursif</span></div>
+<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="log"> Skala log (sumbu Y)</label></div>
+<canvas id="cv" role="img" aria-label="Grafik running time iteratif dan rekursif terhadap ukuran input"></canvas>
+</section>
+</main>
+<script src="js/algorithms.js"></script>
+<script src="js/dataset.js"></script>
+<script src="js/benchmark.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
