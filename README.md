@@ -9,5 +9,5 @@ Menyusun seluruh kemungkinan urutan pengiriman dari sejumlah kecil titik tujuan 
 - Nala Royyan Adi Sulistyo                 (103012500402)
 
 ### Dataset
-Amazon Delivery Dataset (Kaggle)](https://kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset
+Amazon Delivery Dataset (Kaggle): https://kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset
 
